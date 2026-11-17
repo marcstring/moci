@@ -864,6 +864,10 @@ def _sent_coupling_fields(nemo_envar, run_info):
         # Assume NEMO4.2
         run_info['NEMO_VERSION'] = 402
 
+    # Bodge - we're still using wrap-around grid points for some NEMO4.2
+    # configurations
+    run_info['RMP_DIR'] = nemo_envar['RMP_DIR']
+
     # Determine the ocean resolution
     run_info = write_namcouple_ocn_utils.get_ocean_resol(
         'OCN', nemo_envar['NEMO_NL'], run_info['NEMO_VERSION'], run_info)
@@ -995,6 +999,7 @@ def run_driver(common_env, mode, run_info):
                 _sent_coupling_fields(exe_envar, run_info)
         # 'NEMO_OASIS_NAME' is needed later by xios_driver.py
         exe_envar.remove('NEMO_OASIS_NAME')
+        exe_envar.remove('RMP_DIR')
     elif mode == 'finalize':
         _finalize_executable(common_env)
         exe_envar = None

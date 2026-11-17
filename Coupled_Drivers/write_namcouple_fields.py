@@ -465,9 +465,12 @@ def _write_grid_info(nam_file, ocn_abrev, nam_entry, seq,
         # We'll need a land-sea mask for this
         origin_grid = ATM2OCN_GRIDS[nam_entry.origin][nam_entry.grid]
         dest_grid = ATM2OCN_GRIDS[nam_entry.dest][nam_entry.grid]
+        # Includes bodge for NEMO4.2 runs which still have wrap-around points
+        # in their remapping weights - marc 17/11/26
         if nam_entry.origin == 'OCN':
             if 'NEMO_VERSION' in run_info and \
-               int(run_info['NEMO_VERSION']) > 400:
+               int(run_info['NEMO_VERSION']) > 400 and \
+               run_info['RMP_DIR'].find('remapping/JSO/v1') > -1:
                 origin_overlap = 0
             else:
                 origin_overlap = 2
