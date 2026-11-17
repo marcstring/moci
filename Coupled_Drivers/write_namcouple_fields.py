@@ -470,7 +470,7 @@ def _write_grid_info(nam_file, ocn_abrev, nam_entry, seq,
         if nam_entry.origin == 'OCN':
             if 'NEMO_VERSION' in run_info and \
                int(run_info['NEMO_VERSION']) > 400 and \
-               run_info['RMP_DIR'].find('remapping/JSO/v1') > -1:
+               run_info['RMP_DIR'].find('remapping/JSO/v1') == -1:
                 origin_overlap = 0
             else:
                 origin_overlap = 2
