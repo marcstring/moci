@@ -307,9 +307,9 @@ def run_driver(envar_insts, mode, run_info):
         launch_cmd = None
         model_snd_list = None
     elif mode == 'failure':
-        # subset of operations of the model fails
-        # Save for later - marc 31/3/23
-        #write_ocean_out_to_stdout()
+        # Rather than add more model output to standard output, which is
+        # likely to be already massive, leave user to find error in
+        # bgc.output.
         exe_envar = None
         launch_cmd = None
         model_snd_list = None

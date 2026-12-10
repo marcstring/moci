@@ -145,8 +145,8 @@ def _setup_rmp_dir(mct_envar, run_info):
             linkname = os.path.split(remap_file)[-1]
             os.symlink(remap_file, linkname)
     else:
-        # Bodge for now so this can remain compatible with the 3 executable
-        # setup - marc 14/8/26
+        # The old hybrid resolution model remapping weights was only
+        # up to 3 executables.
         if mct_envar['RMP_DIR'].find('remapping/JSO/v1') > -1:
             # This is the old 3 executable setup
             # Need to be precise about order of components

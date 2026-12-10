@@ -95,10 +95,9 @@ def get_ocean_resol(nemo_name, nemo_nl_file, nemo_version, run_info):
             sys.exit(error.NOT_DECLARE_OCN_RES)
         else:
             # Determine the ocean resolution.
-            # Checking 'RMP_DIR' with 'remapping/JSO/v1' is bodge to add in
-            # wrap-around points.
-            if nemo_version < 402 or \
-               run_info['RMP_DIR'].find('remapping/JSO/v1') > -1:
+            # Some of our NEMO4.2 runs are still using NEMO3.6/NEMO4.0
+            # remapping weights with wrap around points, when L_WRAP is true.
+            if nemo_version < 402 or run_info['L_WRAP']:
                 # Pre-NEMO4.2 have wrap-around grid points
                 if run_info[grid_name] not in OCEAN_RESOLS_PRE_NEMO4_2:
                     sys.stderr.write('[FAIL] the ocean resolution for %s is '

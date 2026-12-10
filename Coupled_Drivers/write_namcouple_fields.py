@@ -465,23 +465,20 @@ def _write_grid_info(nam_file, ocn_abrev, nam_entry, seq,
         # We'll need a land-sea mask for this
         origin_grid = ATM2OCN_GRIDS[nam_entry.origin][nam_entry.grid]
         dest_grid = ATM2OCN_GRIDS[nam_entry.dest][nam_entry.grid]
-        # Includes bodge for NEMO4.2 runs which still have wrap-around points
-        # in their remapping weights - marc 17/11/26
+        # Wrap-around grid points exist before NEMO4.2 and for some
+        # runs after this.
         if nam_entry.origin == 'OCN':
-            if 'NEMO_VERSION' in run_info and \
-               int(run_info['NEMO_VERSION']) > 400 and \
-               run_info['RMP_DIR'].find('remapping/JSO/v1') == -1:
-                origin_overlap = 0
-            else:
+            if run_info['NEMO_VERSION'] < 402 or run_info['L_WRAP']:
                 origin_overlap = 2
+            else:
+                origin_overlap = 0
             dest_overlap = 0
         else:
             origin_overlap = 0
-            if 'NEMO_VERSION' in run_info and \
-               int(run_info['NEMO_VERSION']) > 400:
-                dest_overlap = 0
-            else:
+            if run_info['NEMO_VERSION'] < 402 or run_info['L_WRAP']:
                 dest_overlap = 2
+            else:
+                dest_overlap = 0
     else:
         sys.stderr.write('[FAIL] unclear on mapping\n')
         sys.exit(error.UNCLEAR_MAPPING)
@@ -522,8 +519,8 @@ def _write_grid_info(nam_file, ocn_abrev, nam_entry, seq,
             ny_dest += 1
 
         # Write the resolutions and grids
-        # We currently don't have the dimensions for the OCN->BGC coupling
-        # - marc 14/8/26
+        # We can create EXPOUT files for OCN<->BGC coupling without
+        # declaring the dimensions.
         if nam_entry.l_ocn2bgc:
             nam_file.write(' %s %s SEQ=+%d\n' % \
                            (origin_grid, dest_grid, seq))

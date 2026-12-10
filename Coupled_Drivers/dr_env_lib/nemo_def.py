@@ -26,6 +26,7 @@ NEMO_ENVIRONMENT_VARS_COMMON = {
     }
 
 NEMO_ENVIRONMENT_VARS_INITIAL = {
+    'L_WRAP': {'default_val': 'true'},
     'OCEAN_EXEC': {'desc': ('Ocean executable (OCEAN_EXEC=<full path to'
                             ' exec>)')},
     'NEMO_NPROC': {'desc': 'Number of NEMO processors'},
@@ -37,9 +38,6 @@ NEMO_ENVIRONMENT_VARS_INITIAL = {
     'OCN_RES': {'default_val': ''},
     'NEMO_START': {'default_val': ''},
     'NEMO_ICEBERGS_START': {'default_val': ''},
-    # Bodge because we're still using wrap-around points for some NEMO4.2
-    # runs - marc 17/11/26
-    'RMP_DIR': {'desc': 'Directory containing remapping weights files'},
     'ROSE_LAUNCHER_PREOPTS_NEMO': {'default_val': 'unset',
                                    'triggers': [
                                        [lambda my_val: my_val == 'unset',

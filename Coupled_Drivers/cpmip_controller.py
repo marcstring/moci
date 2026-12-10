@@ -108,16 +108,11 @@ def _update_namelists_for_metrics(common_env, cpmip_envar):
 
     # Update namelist for NEMO
     if 'nemo' in common_env['models']:
-        # if NEMO is in the model list then um also has to be, as we need
-        # the value for nn_timing_val
-        assertion_string = 'To determine metrics for NEMO, we must be' \
-                           ' running in a configuration that also includes' \
-                           ' the UM'
-        # It's now possible to have no UM - marc 4/4/23
-        #assert ('um' in common_env['models']), assertion_string
         if 'um' not in common_env['models']:
-            # Just set to 1 for now - marc 4/4/23
-            nn_timing_val = 1
+            if cpmip_envar['IO_COST'] in ('true', 'True'):
+                nn_timing_val = 2
+            else:
+                nn_timing_val = 1
         cpmip_nemo.update_namelists_for_timing_nemo('NEMO_NL', cpmip_envar,
                                                     nn_timing_val)
 
