@@ -25,6 +25,7 @@ MCT_ENVIRONMENT_VARS_COMMON = {
 MCT_ENVIRONMENT_VARS_INITIAL = {
     'COUPLING_COMPONENTS' : {'desc': ('Space separated list of components'
                                       ' to be coupled')},
+    'ESMF_WGHTS': {'default_val': 'false'},
     'RMP_DIR': {'desc': 'Directory containing remapping weights files'},
     'NAMCOUPLE_STATIC': {'default_val': ''}}
 

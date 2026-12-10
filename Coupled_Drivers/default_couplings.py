@@ -205,6 +205,11 @@ def _determine_default_couplings(origin, ocean_nml, run_info):
                             else:
                                 mapping = write_namcouple.RMP_MAPPING[
                                     exchange_couplings[cpl_field][2]]
+                                # ESMF remapping can't do 2nd order, so drop
+                                # to 1st order.
+                                if run_info['ESMF_WGHTS'] and \
+                                   exchange_couplings[cpl_field][3] == 2:
+                                    exchange_couplings[cpl_field][3] = 1
 
                             # Add field to list
                             default_cpl.append(

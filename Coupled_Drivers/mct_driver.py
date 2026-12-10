@@ -303,6 +303,13 @@ def _sent_coupling_fields(mct_envar, run_info):
     This function is only used when creating the namcouple at run time.
     '''
 
+    # Store if ESMF weights have been used, and consequently 2nd order
+    # conservative remapping is unavailable.
+    if mct_envar['ESMF_WGHTS'] == 'true':
+        run_info['ESMF_WGHTS'] = True
+    else:
+        run_info['ESMF_WGHTS'] = False
+        
     # Dictionary for the component names
     component_names = {'um':'ATM', 'nemo':'OCN', 'jnr':'JNR', 'obgc':'BGC'}
     # Dictionary for the coupling frequencies
